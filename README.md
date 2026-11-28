@@ -78,7 +78,7 @@ Add `flutter_fb_auth` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_fb_auth: ^1.0.0
+  flutter_fb_auth: ^1.0.1
 ```
 
 Or install it via terminal:
