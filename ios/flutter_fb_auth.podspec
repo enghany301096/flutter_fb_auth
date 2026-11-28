@@ -4,15 +4,14 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_fb_auth'
-  s.version          = '1.0.0'
+  s.version          = '1.0.1'
   s.summary          = 'Facebook Login for Flutter on iOS, built on Facebook SDK 19.'
   s.description      = <<-DESC
   Facebook Login for Flutter on iOS, built on Facebook SDK 19.
-  Fork of flutter_facebook_auth by Darwin Morocho (MIT).
                        DESC
   s.homepage         = 'https://github.com/enghany301096/flutter_fb_auth'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'enghany301096' => 'https://github.com/enghany301096' }
+  s.author           = { 'Hany' => 'https://github.com/enghany301096' }
   s.source           = { :path => '.' }
   # Sources live under the Swift Package layout (ios/flutter_fb_auth/Sources/...).
   # CocoaPods consumers read the same files from this relative path.

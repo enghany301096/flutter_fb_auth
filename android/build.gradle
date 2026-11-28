@@ -1,5 +1,5 @@
 group 'io.github.enghany301096.flutter_fb_auth'
-version '1.0.0'
+version '1.0.1'
 
 buildscript {
     repositories {

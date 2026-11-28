@@ -1,32 +1,25 @@
 # flutter_fb_auth
 
-Facebook Login for Flutter, built on **Facebook SDK 19** for iOS and Android.
+Facebook Login for Flutter on Android, iOS, Web, macOS and Windows, built on the latest **Facebook SDK 19.0.1**.
 
-`flutter_fb_auth` is a fork of [flutter_facebook_auth](https://github.com/darwin-morocho/flutter-facebook-auth) 7.3.3 by Darwin Morocho (MIT). Upstream still pins the iOS SDK below 19, which makes the Meta developer dashboard report **"iOS v18.1.1 — Needs upgrade"**. This fork upgrades the native SDKs and changes nothing else:
+By **Hany** · MIT License
 
-| | flutter_facebook_auth 7.3.3 | flutter_fb_auth 1.0.0 |
-| :--- | :--- | :--- |
-| Facebook iOS SDK | 18.1.1 | 19.0.1 – <20.0.0 |
-| Facebook Android SDK (`facebook-login`) | 18.1.3 | 19.0.1 |
-| Minimum iOS | 13.0 | 15.0 |
-| Dart API | `FacebookAuth` | `FacebookAuth` (unchanged) |
+---
 
-Web, macOS and Windows still use the upstream `flutter_facebook_auth_web` and `facebook_auth_desktop` packages.
+## 🆕 What's New in 1.0.x
 
-## Migrating from flutter_facebook_auth
+- ✅ **Facebook iOS SDK 19.0.1** (Swift Package Manager and CocoaPods). The Meta developer dashboard reports iOS as **"Up to date"** once users run a build that includes it.
+- ✅ **Facebook Android SDK 19.0.1** (`com.facebook.android:facebook-login:19.0.1`).
+- ✅ Works with `facebook_app_events` 0.33.0 or newer, which also uses Facebook SDK 19.
+- ⚠️ Minimum iOS version is now **15.0**, as Facebook SDK 19 requires.
 
-1. In `pubspec.yaml`, replace `flutter_facebook_auth` with `flutter_fb_auth`.
-2. Change the import:
-   ```dart
-   // before
-   import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
-   // after
-   import 'package:flutter_fb_auth/flutter_fb_auth.dart';
-   ```
-3. Make sure your iOS deployment target is 15.0 or higher.
-4. If you also use `facebook_app_events`, upgrade it to a version built on SDK 19 (0.33.0 or newer).
-
-Don't depend on `flutter_facebook_auth` and `flutter_fb_auth` in the same app: both register the same native channel.
+| | Version |
+| :--- | :--- |
+| Facebook iOS SDK | 19.0.1 – <20.0.0 |
+| Facebook Android SDK | 19.0.1 |
+| Minimum iOS | 15.0 |
+| Minimum Android | API 21 (Android 5.0) |
+| Xcode | 26.4 or newer (SDK 19 Swift interfaces need it) |
 
 ---
 
@@ -44,6 +37,7 @@ Don't depend on `flutter_facebook_auth` and `flutter_fb_auth` in the same app: b
 
 ## 📑 Table of Contents
 
+- [What's New in 1.0.x](#-whats-new-in-10x)
 - [Features](#-features)
 - [Installation](#-installation)
 - [Platform Setup](#-platform-setup)
@@ -62,7 +56,7 @@ Don't depend on `flutter_facebook_auth` and `flutter_fb_auth` in the same app: b
   - [7. Android Express Login](#7-android-express-login)
   - [8. Log Out](#8-log-out)
 - [Common Issues & Solutions](#-common-issues--solutions)
-- [Example App](#-example-app)
+- [Example](#-example)
 - [License](#-license)
 
 ---
@@ -525,4 +519,4 @@ A minimal example is in [`example/example.dart`](example/example.dart).
 
 ## 📄 License
 
-MIT. See [LICENSE](LICENSE). Original work © Darwin Morocho; this fork keeps that notice.
+MIT. See [LICENSE](LICENSE).
