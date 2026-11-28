@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_fb_auth'
-  s.version          = '1.0.1'
+  s.version          = '1.0.0'
   s.summary          = 'Facebook Login for Flutter on iOS, built on Facebook SDK 19.'
   s.description      = <<-DESC
   Facebook Login for Flutter on iOS, built on Facebook SDK 19.

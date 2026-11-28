@@ -1,6 +1,6 @@
 name: flutter_fb_auth
 description: Facebook Login for Flutter on Android, iOS, Web, macOS and Windows, built on Facebook SDK 19.0.1 for iOS and Android.
-version: 1.0.1
+version: 1.0.0
 homepage: https://github.com/enghany301096/flutter_fb_auth
 repository: https://github.com/enghany301096/flutter_fb_auth
 issue_tracker: https://github.com/enghany301096/flutter_fb_auth/issues
