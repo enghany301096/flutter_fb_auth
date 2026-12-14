@@ -25,6 +25,13 @@ let package = Package(
         .product(name: "FacebookLogin", package: "facebook-ios-sdk"),
         .product(name: "FlutterFramework", package: "FlutterFramework")
       ]
+    ),
+    .testTarget(
+      name: "flutter_fb_authTests",
+      dependencies: [
+        "flutter_fb_auth",
+        .product(name: "FlutterFramework", package: "FlutterFramework")
+      ]
     )
   ]
 )
