@@ -10,9 +10,23 @@ import Flutter
 import Foundation
 
 class FacebookAuth: NSObject {
-    let loginManager: LoginManager = .init()
-    var pendingResult: FlutterResult? = nil
-    private var mainWindow: UIWindow? {
+    private let loginManager: LoginManager
+    private let startLogin: (LoginConfiguration, @escaping LoginResultBlock) -> Void
+    private var pendingResult: FlutterResult? = nil
+
+    init(startLogin: ((LoginConfiguration, @escaping LoginResultBlock) -> Void)? = nil) {
+        let loginManager = LoginManager()
+        self.loginManager = loginManager
+        self.startLogin = startLogin ?? { configuration, completion in
+            loginManager.logIn(
+                viewController: (Self.mainWindow?.rootViewController)!,
+                configuration: configuration,
+                completion: completion
+            )
+        }
+    }
+
+    private static var mainWindow: UIWindow? {
         if let applicationWindow = UIApplication.shared.delegate?.window ?? nil {
             return applicationWindow
         }
@@ -114,36 +128,27 @@ class FacebookAuth: NSObject {
             return
         }
         
-        let viewController: UIViewController = (mainWindow?.rootViewController)!
-        
-        loginManager.logIn(
-            viewController: viewController,
-            configuration: configuration ,
-            completion: {
-                [weak self] result in
-                guard let self else {
-                    return
-                }
-                
-                switch result {
-                case .failed(let error):
-                    finishWithError(errorCode: "FAILED", message: error.localizedDescription)
-                case .cancelled:
-                    finishWithError(errorCode: "CANCELLED", message: "User has cancelled login with facebook")
-               
-                case .success(granted: let granted, declined: let declined, token: let token):
-                    setIsLimitedLogin(isLimitedLogin)
-                    finishWithResult(
-                        data: self.getAccessToken(
-                            accessToken: token,
-                            authenticationToken: AuthenticationToken.current,
-                            isLimitedLogin: isLimitedLogin
-                        )
-                    )
-                }
-                
+        startLogin(configuration) { [weak self] result in
+            guard let self else {
+                return
             }
-        )
+
+            switch result {
+            case .failed(let error):
+                finishWithError(errorCode: "FAILED", message: error.localizedDescription)
+            case .cancelled:
+                finishWithError(errorCode: "CANCELLED", message: "User has cancelled login with facebook")
+            case .success(granted: _, declined: _, token: let token):
+                setIsLimitedLogin(isLimitedLogin)
+                finishWithResult(
+                    data: self.getAccessToken(
+                        accessToken: token,
+                        authenticationToken: AuthenticationToken.current,
+                        isLimitedLogin: isLimitedLogin
+                    )
+                )
+            }
+        }
     }
     
     /**
@@ -172,7 +177,7 @@ class FacebookAuth: NSObject {
     // define a login task
     private func setPendingResult(methodName: String, flutterResult: @escaping FlutterResult) -> Bool {
         if pendingResult != nil { // if we have a previous login task
-            sendErrorToClient(result: pendingResult!, errorCode: "OPERATION_IN_PROGRESS", message: "The method \(methodName) called while another Facebook login operation was in progress.")
+            sendErrorToClient(result: flutterResult, errorCode: "OPERATION_IN_PROGRESS", message: "The method \(methodName) called while another Facebook login operation was in progress.")
             return false
         }
         pendingResult = flutterResult
