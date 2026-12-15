@@ -7,7 +7,12 @@ pubspec.lock
 .idea/
 *.iml
 .DS_Store
-**/.swiftpm/xcode/xcuserdata/
+**/.swiftpm/
+**/.build/
 **/xcuserdata/
+ios/flutter_fb_auth/Package.resolved
 android/.gradle/
 android/local.properties
+# Local Flutter.xcframework package created by ios/run_native_tests.sh
+ios/FlutterFramework/
+**/.swiftpm/config/
