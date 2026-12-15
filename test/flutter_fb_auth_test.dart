@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -58,6 +59,54 @@ void main() {
             return null;
           },
         );
+      },
+    );
+
+    test(
+      'overlapping iOS login completes the second call with operationInProgress',
+      () async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        Completer<Object?>? pendingLogin;
+        var loginCallCount = 0;
+
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+          channel,
+          (MethodCall call) async {
+            if (call.method != 'login') {
+              return null;
+            }
+            loginCallCount += 1;
+            if (loginCallCount > 1) {
+              throw PlatformException(
+                code: 'OPERATION_IN_PROGRESS',
+                message:
+                    'The method login called while another Facebook login operation was in progress.',
+              );
+            }
+            pendingLogin = Completer<Object?>();
+            return pendingLogin!.future;
+          },
+        );
+
+        final firstLogin = facebookAuth.login();
+        var firstCompleted = false;
+        unawaited(firstLogin.then((_) => firstCompleted = true));
+        await Future<void>.value();
+
+        final secondResult = await facebookAuth.login();
+
+        expect(loginCallCount, 2);
+        expect(firstCompleted, isFalse);
+        expect(secondResult.status, LoginStatus.operationInProgress);
+
+        pendingLogin!.complete(mockAccessToken);
+        final firstResult = await firstLogin;
+
+        expect(firstCompleted, isTrue);
+        expect(firstResult.status, LoginStatus.success);
+        expect(firstResult.accessToken, isA<ClassicToken>());
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
       },
     );
 
