@@ -172,7 +172,7 @@ class FacebookAuth: NSObject {
     // define a login task
     private func setPendingResult(methodName: String, flutterResult: @escaping FlutterResult) -> Bool {
         if pendingResult != nil { // if we have a previous login task
-            sendErrorToClient(result: pendingResult!, errorCode: "OPERATION_IN_PROGRESS", message: "The method \(methodName) called while another Facebook login operation was in progress.")
+            sendErrorToClient(result: flutterResult, errorCode: "OPERATION_IN_PROGRESS", message: "The method \(methodName) called while another Facebook login operation was in progress.")
             return false
         }
         pendingResult = flutterResult
